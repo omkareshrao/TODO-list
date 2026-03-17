@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO LIST</title>
+</head>
+<body>
+    <header>
+        <h1>TO-DO list</h1>
+    </header>
+
+    <div class="container">
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter a new task..." />
+            <button id="addBtn">Add Task</button>
+        </div>
+        
+        <ul id="taskList">
+            <!-- Tasks will be added here -->
+        </ul>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Add task when button is clicked
+            $('#addBtn').click(function() {
+                addTask();
+            });
+            
+            // Add task when Enter key is pressed in input field
+            $('#taskInput').keypress(function(e) {
+                if(e.which == 13) { // 13 is the Enter key code
+                    addTask();
+                }
+            });
+            
+            function addTask() {
+                var taskText = $('#taskInput').val().trim();
+                
+                if(taskText !== '') {
+                    var newTask = $('<li><span class="task-text">' + taskText + '</span><div class="task-buttons"><button class="editBtn">Edit</button><button class="deleteBtn">Delete</button></div></li>');
+                    $('#taskList').append(newTask);
+                    $('#taskInput').val(''); // Clear input field
+                    $('#taskInput').focus(); // Focus back to input
+                    attachTaskButtons();
+                } else {
+                    alert('Please enter a task!');
+                }
+            }
+            
+            function attachTaskButtons() {
+                // Delete button functionality
+                $('.deleteBtn').off('click').on('click', function() {
+                    $(this).closest('li').remove();
+                });
+                
+                // Edit button functionality
+                $('.editBtn').off('click').on('click', function() {
+                    var $li = $(this).closest('li');
+                    var $taskText = $li.find('.task-text');
+                    var currentText = $taskText.text();
+                    
+                    var newText = prompt('Edit task:', currentText);
+                    if(newText !== null && newText.trim() !== '') {
+                        $taskText.text(newText.trim());
+                    } else if(newText !== null && newText.trim() === '') {
+                        alert('Task cannot be empty!');
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .input-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        #taskInput {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        #taskInput:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        #addBtn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        #addBtn:hover {
+            background-color: #45a049;
+        }
+        
+        #taskList {
+            list-style-type: none;
+        }
+        
+        #taskList li {
+            padding: 12px;
+            background-color: #f9f9f9;
+            margin-bottom: 8px;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #taskList li:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .task-text {
+            flex: 1;
+            word-break: break-word;
+        }
+        
+        .task-buttons {
+            display: flex;
+            gap: 8px;
+            margin-left: 10px;
+        }
+        
+        .editBtn, .deleteBtn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .editBtn {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .editBtn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .deleteBtn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .deleteBtn:hover {
+            background-color: #da190b;
+        }
+    </style>
+</body>
+</html>
